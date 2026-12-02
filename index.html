@@ -1,40 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<div class="container">
+    <title>Jakub Artysiewicz | Developer Portfolio</title>
 
-    <header class="hero">
-        <h1>Hi, my name is Jakub Artysiewicz</h1>
-        <p>Welcome to my portfolio!</p>
-        <p>
-            I'm a developer interested in building
-            web applications and learning new technologies.
-        </p>
-    </header>
+    <meta name="description"
+          content="Jakub Artysiewicz - Developer portfolio. Explore my projects, skills and experience.">
 
-    <section class="projects">
-        <h2>Some of my best projects</h2>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-        <div class="project-card">
-            <h3>Airport Management System</h3>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1050px, 90%);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 110px 0 100px;
+            max-width: 750px;
+        }
+
+        .hero-label {
+            color: #38bdf8;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 65px);
+            line-height: 1.15;
+            margin: 20px 0;
+            color: #f8fafc;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 20px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #38bdf8;
+            color: #0b1120;
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid #334155;
+            color: #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            font-size: 30px;
+            color: #f8fafc;
+            margin-bottom: 35px;
+        }
+
+        .section-title span {
+            color: #38bdf8;
+        }
+
+        /* PROJECTS */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #111c30;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 30px;
+            transition: 0.25s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .project-number {
+            color: #38bdf8;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .project-card h3 {
+            color: #f8fafc;
+            font-size: 22px;
+            margin: 15px 0;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            margin-bottom: 22px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .tech-stack li {
+            background: #1e293b;
+            color: #7dd3fc;
+            padding: 5px 11px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .project-link {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            color: #7dd3fc;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: #111c30;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .contact p {
+            color: #94a3b8;
+            margin: 15px 0 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            margin-top: 70px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .contact {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION -->
+        <nav>
+            <a href="#" class="logo">JA.</a>
+
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- HERO / ABOUT -->
+        <header class="hero" id="about">
+
+            <span class="hero-label">Developer Portfolio</span>
+
+            <h1>
+                Hi, I'm <span>Jakub Artysiewicz.</span>
+            </h1>
 
             <p>
-                A web application built with Django
-                for managing airport operations.
+                I am a 5th-year student at INFOTECH Programming School
+                with a passion for software development.
+                I enjoy creating web applications, exploring new
+                technologies, and constantly improving my programming skills.
             </p>
 
-            <ul class="tech-stack">
-                <li>Django</li>
-                <li>Docker</li>
-                <li>React</li>
-                <li>CI Testing</li>
-            </ul>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    Explore my work →
+                </a>
 
-            <a href="https://github.com/JakubArtysiewicz/Airport"
-               target="_blank"
-               rel="noopener noreferrer">
-                View on GitHub →
-            </a>
-        </div>
+                <a href="https://github.com/JakubArtysiewicz"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-secondary">
+                    GitHub Profile
+                </a>
+            </div>
 
-    </section>
+        </header>
 
-</div>
+        <!-- PROJECTS -->
+        <section id="projects">
+
+            <h2 class="section-title">
+                Featured <span>Projects</span>
+            </h2>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <span class="project-number">01 / PROJECT</span>
+
+                    <h3>Airport Management System</h3>
+
+                    <p>
+                        A web application built with Django
+                        for managing airport operations.
+                        The project combines backend development,
+                        frontend technologies and containerization.
+                    </p>
+
+                    <ul class="tech-stack">
+                        <li>Django</li>
+                        <li>Docker</li>
+                        <li>React</li>
+                        <li>CI Testing</li>
+                    </ul>
+
+                    <a href="https://github.com/JakubArtysiewicz/Airport"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        View on GitHub ↗
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+
+            <div class="contact">
+
+                <h2 class="section-title">
+                    Let's <span>Connect</span>
+                </h2>
+
+                <p>
+                    Interested in my work or have an opportunity
+                    to discuss? Feel free to reach out!
+                </p>
+
+                <a href="https://github.com/JakubArtysiewicz"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary">
+                    Visit my GitHub →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 Jakub Artysiewicz. Built with HTML & CSS.
+        </footer>
+
+    </div>
+
+</body>
+</html>
