@@ -1,59 +1,40 @@
 
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Porfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #333;
-            text-align: center;
-            padding: 50px 20px;
-        }
+<div class="container">
 
-        .container {
-            max-width: 700px;
-            margin: auto;
-        }
-
-        a {
-            display: inline-block;
-            margin: 10px;
-            padding: 12px 20px;
-            background: #24292f;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-        }
-
-        a:hover {
-            background: #0969da;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
+    <header class="hero">
         <h1>Hi, my name is Jakub Artysiewicz</h1>
         <p>Welcome to my portfolio!</p>
+        <p>
+            I'm a developer interested in building
+            web applications and learning new technologies.
+        </p>
+    </header>
 
-        <h2>There is some of my best projects:</h2>
+    <section class="projects">
+        <h2>Some of my best projects</h2>
 
-        <a href="https://github.com/JakubArtysiewicz/Airport">
-            Airport managment web ap
-        </a>
-        <a>It's program made in django to manage airport</a>
-        <ul>
-            <a>Django</a>
-            <a>Docker</a>
-            <a>React</a>
-            <a>Tests in Ci</a>
-        </ul>
+        <div class="project-card">
+            <h3>Airport Management System</h3>
 
-    </div>
+            <p>
+                A web application built with Django
+                for managing airport operations.
+            </p>
 
-</body>
-</html>
+            <ul class="tech-stack">
+                <li>Django</li>
+                <li>Docker</li>
+                <li>React</li>
+                <li>CI Testing</li>
+            </ul>
+
+            <a href="https://github.com/JakubArtysiewicz/Airport"
+               target="_blank"
+               rel="noopener noreferrer">
+                View on GitHub →
+            </a>
+        </div>
+
+    </section>
+
+</div>
